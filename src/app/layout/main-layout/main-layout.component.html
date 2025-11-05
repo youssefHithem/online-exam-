@@ -1,0 +1,15 @@
+<div class="auth-layout d-flex vh-100">
+
+  <!-- الشق الثابت (شمال) -->
+  <aside class="side-section d-flex align-items-center justify-content-center p-5">
+    <app-sideleft></app-sideleft>
+  </aside>
+
+  <!-- الشق المتغيّر (يمين) -->
+  <main class="content-section flex-fill d-flex align-items-center justify-content-center p-5">
+    <div class="content-wrapper w-100" style="max-width:520px;">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+
+</div>
