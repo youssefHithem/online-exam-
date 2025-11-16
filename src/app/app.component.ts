@@ -12,4 +12,5 @@ import { SideleftComponent } from "./layout/sideleft/sideleft.component";
 })
 export class AppComponent {
   title = 'online-exam';
+  
 }
