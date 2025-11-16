@@ -1,0 +1,158 @@
+<div class="container mt-5">
+  <form [formGroup]="registerForm" (ngSubmit)="submitForm()" class="row g-3">
+
+    <!-- First Name & Last Name -->
+    <div class="col-md-6">
+      @let nameControl=registerForm.get('firstName');
+      <label for="firstName" class="form-label">First Name</label>
+      <input formControlName="firstName" type="text" class="form-control" id="firstName" placeholder="First Name">
+ 
+      @if (nameControl?.errors && nameControl?.touched ) {
+             <ul class="alert alert-danger" role="alert">
+@if (nameControl?.getError('required') ){
+     <li>firstName required</li>
+}
+  @else if (nameControl?.getError('minlength') ) {
+     <li>input should be more than or equal 2 chars </li>
+  }
+@else if (nameControl?.getError('maxlength') ) {
+     <li>input should be more than or equal 10 chars </li>
+}
+</ul>
+      }
+
+    </div>
+    <div class="col-md-6">
+      <label for="lastName" class="form-label">Last Name</label>
+      <input formControlName="lastName" type="text" class="form-control" id="lastName" placeholder="Last Name">
+   
+   @let lastName=registerForm.get('lastName');
+   
+   
+      @if (lastName?.errors && lastName?.touched ) {
+             <ul class="alert alert-danger" role="alert">
+@if (lastName?.getError('required') ){
+     <li>LastName required</li>
+}
+  @else if (lastName?.getError('minlength') ) {
+     <li>input should be more than or equal 2 chars </li>
+  }
+@else if (lastName?.getError('maxlength') ) {
+     <li>input should be more than or equal 10 chars </li>
+}
+</ul>
+      }
+
+    </div>
+
+    <!-- Username -->
+    <div class="col-12">
+      <label for="username" class="form-label">Username</label>
+      <input 
+     formControlName="username" type="text" class="form-control" id="username" placeholder="Username">
+
+
+@let userName=registerForm.get('username');
+
+         @if (userName?.errors && userName?.touched ) {
+             <ul class="alert alert-danger" role="alert">
+@if (userName?.getError('required') ){
+     <li>UserName required</li>
+}
+  @else if (userName?.getError('minlength') ) {
+     <li>input should be more than or equal 2 chars </li>
+  }
+@else if (userName?.getError('maxlength') ) {
+     <li>input should be more than or equal 20 chars </li>
+}
+</ul>
+      }
+    </div>
+
+    <!-- Email & Mobile -->
+    <div class="col-md-6">
+      <label for="email" class="form-label">Email</label>
+      <input formControlName="email" type="email" class="form-control " id="email" placeholder="Email">
+@let emailControl=registerForm.get('email');
+
+             @if (emailControl?.errors && emailControl?.touched ) {
+             <ul class="alert alert-danger" role="alert">
+@if (emailControl?.getError('required') ){
+     <li>email required</li>
+}
+  @else if (emailControl?.getError('email') ) {
+     <li>enter valid email address </li>
+  }
+
+</ul>
+      }
+
+    </div>
+    <div class="col-md-6">
+      <label for="mobile" class="form-label">Mobile</label>
+      <input formControlName="phone" type="tel" class="form-control" id="mobile" placeholder="Mobile">
+                  @let mobileControl=registerForm.get('phone');
+      
+      @if (mobileControl?.errors && mobileControl?.touched ) {
+             <ul class="alert alert-danger" role="alert">
+@if (mobileControl?.getError('required') ){
+     <li>phone required</li>
+}
+  @else if (mobileControl?.getError('pattern') ) {
+     <li>enter valid phone </li>
+  }
+
+</ul>
+      }
+    </div>
+
+    <!-- Password & Confirm Password -->
+    <div class="col-md-6">
+      <label for="password" class="form-label">Password</label>
+      <input formControlName="password" type="password" class="form-control" id="password" placeholder="Password">
+
+      @let passwordControl=registerForm.get('password');
+
+                          @if (passwordControl?.errors && passwordControl?.touched ) {
+             <ul class="alert alert-danger" role="alert">
+@if (passwordControl?.getError('required') ){
+     <li>Password required</li>
+}
+  @else if (passwordControl?.getError('pattern') ) {
+     <li>enter valid password </li>
+  }
+
+
+</ul>
+      }
+
+      
+    </div>
+    <div class="col-md-6">
+      <label for="rePassword" class="form-label">re Password</label>
+      <input formControlName="rePassword" type="password" class="form-control" id="rePassword" placeholder="re Password">
+
+
+
+@if (registerForm.getError('mismatched')) {
+            <ul class="alert alert-danger" role="alert">
+     <li>Password confirmation is incorrect </li>
+</ul>
+   
+}
+
+      
+      
+    </div>
+
+    <!-- Submit Button -->
+    <div class="col-12">
+      <button  type="submit" class="btn btn-primary w-100">create account</button>
+    </div>
+<span  class="text-center d-block mt-5 text-secondary">Already have an account? <a class="text-decoration-none" href="#">Login</a></span>
+
+<div class="text-dark bg-danger alert-danger text-center fw-bold fs-3" role="alert">
+  {{ msgError }}
+</div>
+  </form>
+</div>
